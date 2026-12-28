@@ -1,29 +1,42 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>To My Pixie ❤️</title>
+<meta name="theme-color" content="#f9d2e2">
+<title>To My Pixie ❤️ | Our Love Story</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --pink: #c94f83;
+  --dark: #77334f;
+  --light: #fff5f9;
+  --gold: #e9b75b;
+}
 
 body {
   margin: 0;
   font-family: Georgia, serif;
   background: linear-gradient(160deg,#ffe5ef,#fbd1e2,#fce9f1);
-  color: #77334f;
+  color: var(--dark);
   text-align: center;
   overflow-x: hidden;
 }
 
 section {
-  padding: 65px 20px;
+  padding: 70px 20px;
   min-height: 70vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  position: relative;
 }
 
 .hero {
@@ -33,9 +46,18 @@ section {
     linear-gradient(145deg,#f9c4d8,#fce9f1,#eeb3cf);
 }
 
-h1 { font-size: clamp(38px,9vw,65px); margin: 15px 0; }
+h1 {
+  font-size: clamp(38px,9vw,65px);
+  margin: 15px 0;
+}
+
 h2 { font-size: 32px; }
-p { line-height: 1.8; font-size: 17px; max-width: 600px; }
+
+p {
+  line-height: 1.85;
+  font-size: 17px;
+  max-width: 600px;
+}
 
 .eyebrow {
   letter-spacing: 4px;
@@ -53,13 +75,19 @@ button {
   cursor: pointer;
   margin: 9px;
   box-shadow: 0 5px 18px #bd548344;
+  transition: transform .25s, box-shadow .25s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px #bd548366;
 }
 
 button:active { transform: scale(.97); }
 
 .card {
-  background: #ffffffb8;
-  border: 1px solid #fff;
+  background: #ffffffc9;
+  border: 1px solid white;
   border-radius: 24px;
   padding: 25px;
   width: min(100%,550px);
@@ -76,263 +104,400 @@ button:active { transform: scale(.97); }
 }
 
 @keyframes floatUp {
-  to { transform: translateY(-110vh) rotate(35deg); opacity: 0; }
+  to {
+    transform: translateY(-110vh) rotate(35deg);
+    opacity: 0;
+  }
 }
 
-.hidden { display: none; }
+.hidden { display: none !important; }
 
 .memory-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  width: min(100%,550px);
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+  width: min(100%,650px);
 }
 
 .memory {
   background: #fff9fc;
   padding: 12px;
   border-radius: 18px;
-  min-height: 130px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
   border: 1px solid white;
+  box-shadow: 0 8px 20px #ad537022;
+  transition: transform .3s;
 }
 
-.memory span { font-size: 35px; }
+.memory:hover { transform: translateY(-5px) rotate(-1deg); }
 
-input[type=file] {
-  max-width: 100%;
+.memory img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #f8d5e4;
+}
+
+.memory-caption {
+  padding: 12px 4px 5px;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.memory span {
+  display: block;
+  font-size: 12px;
+  margin-top: 6px;
+  color: #bd6288;
+}
+
+.photo-note {
+  font-size: 12px;
+  opacity: .8;
+}
+
+#countdown {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Love letter */
+
+.envelope {
+  width: min(100%,550px);
+  margin: 15px auto;
+}
+
+.letter-card {
+  background: linear-gradient(145deg,#fffafd,#ffe5ef);
+  border: 2px solid white;
+  border-radius: 22px;
+  padding: 28px 22px;
+  box-shadow: 0 12px 35px #ad537033;
+  animation: letterOpen .9s ease;
+  text-align: left;
+}
+
+.letter-card p { font-size: 16px; }
+
+.letter-card .signature {
+  text-align: right;
+  font-size: 19px;
+  color: #b83f78;
+}
+
+@keyframes letterOpen {
+  from { opacity: 0; transform: translateY(30px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Music button */
+
+.music-float {
+  position: fixed;
+  right: 15px;
+  bottom: 18px;
+  z-index: 20;
+  border-radius: 50px;
+  padding: 13px 17px;
+  background: #b83f78;
+  box-shadow: 0 5px 20px #80314f55;
+}
+
+/* New Year section */
+
+.newyear {
+  background:
+    radial-gradient(circle at 50% 20%,#fff2fa,#f7c2d8 55%,#e8a5c6);
+  overflow: hidden;
+}
+
+.year {
+  font-size: clamp(65px,18vw,115px);
+  font-weight: bold;
+  background: linear-gradient(120deg,#a33c70,#e9b75b,#bd497d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 5px 20px #ffffff66;
+  animation: yearGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes yearGlow {
+  from { filter: drop-shadow(0 0 3px #fff); }
+  to { filter: drop-shadow(0 0 15px #e99bbb); }
+}
+
+/* Fireworks */
+
+#fireworksCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.firework-note {
   font-size: 13px;
-  margin: 12px;
+  color: #8d4564;
 }
 
-footer { padding: 30px 15px; font-size: 13px; }
+footer {
+  padding: 35px 15px;
+  font-size: 13px;
+}
 
-#countdown { font-size: 23px; font-weight: bold; }
+@media(max-width:420px) {
+  section { padding: 55px 15px; }
+  .memory img { height: 145px; }
+  h2 { font-size: 27px; }
+  .card { padding: 20px 16px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
 </head>
 
 <body>
 
+<canvas id="fireworksCanvas"></canvas>
+
+<!-- WELCOME -->
+
 <section class="hero">
   <div class="eyebrow">A little surprise • 01 January 2027</div>
-  <div style="font-size:65px;margin-top:20px">💗</div>
+  <div style="font-size:65px;margin-top:20px">💗🌷</div>
+
   <h1>Hey, My Pixie!</h1>
   <h2>Happy 5 Months, My Love ❤️</h2>
+
   <p>
     Five beautiful months, countless little moments,
     and one person who makes my world special.
     This little website is only for you.
   </p>
-  <button onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
+
+  <button onclick="goTo('story')">
     Open Your Surprise 💌
   </button>
-  <button id="musicButton" onclick="toggleMusic()">🎵 Play Our Little Melody</button>
-  <p style="font-size:12px">Made with love, just for Pixie ♡</p>
+
+  <button onclick="toggleMusic()" id="musicButton">
+    🎵 Play Our Little Melody
+  </button>
+
+  <p style="font-size:12px">
+    Made with love, just for Pixie ♡
+  </p>
 </section>
+
+<!-- FIVE MONTHS -->
 
 <section id="story">
   <div class="eyebrow">Chapter One</div>
   <h2>Five Months of Us 🌷</h2>
+
   <div class="card">
     <p>
       Who knew that one person could become such a beautiful
       part of someone's life?
     </p>
+
     <p>
       These five months are not just a number.
       They are little memories, smiles, conversations,
       silly moments and feelings that words cannot always explain.
     </p>
-    <p><b>And my favourite part? It's still you. ❤️</b></p>
+
+    <p>
+      <b>And my favourite part? It's still you. ❤️</b>
+    </p>
   </div>
 </section>
+
+<!-- REAL PHOTO GALLERY -->
 
 <section>
   <div class="eyebrow">Chapter Two</div>
   <h2>Our Little Memories 📸</h2>
+
   <p>
-    Every picture has a story. Add your favourite photographs
-    to make this part of the website yours.
+    Every picture has a story.
+    And every story is special because it's ours.
   </p>
 
   <div class="memory-grid">
-    <div class="memory"><span>📷</span> Our favourite memory</div>
-    <div class="memory"><span>🌸</span> Your beautiful smile</div>
-    <div class="memory"><span>💞</span> Our special moment</div>
-    <div class="memory"><span>✨</span> More memories to come</div>
+
+    <div class="memory">
+      <img src="photos/IMG_6465.jpeg"
+           alt="Our favourite memory"
+           loading="lazy">
+      <div class="memory-caption">Our favourite memory 💗</div>
+    </div>
+
+    <div class="memory">
+      <img src="photos/IMG_6466.jpeg"
+           alt="A beautiful moment together"
+           loading="lazy">
+      <div class="memory-caption">Your beautiful smile 🌸</div>
+    </div>
+
+    <div class="memory">
+      <img src="photos/IMG_6467.jpeg"
+           alt="Our special moment"
+           loading="lazy">
+      <div class="memory-caption">A moment to remember 💞</div>
+    </div>
+
+    <div class="memory">
+      <img src="photos/IMG_6468.jpeg"
+           alt="More memories together"
+           loading="lazy">
+      <div class="memory-caption">Our little world ✨</div>
+    </div>
+
   </div>
 
-  <p style="font-size:12px">
-    Photo slots will be personalised in our next editing step.
+  <p class="photo-note">
+    Four pictures, countless feelings. ♡
   </p>
 </section>
+
+<!-- REASONS -->
 
 <section>
   <div class="eyebrow">Chapter Three</div>
   <h2>Reasons I Love You 💕</h2>
+
   <div class="card">
-    <h3 id="reason">Your smile makes everything better.</h3>
-    <button onclick="nextReason()">Another Reason ❤️</button>
+    <div style="font-size:35px">🌷</div>
+    <h3 id="reason">
+      Your smile makes everything better. ❤️
+    </h3>
+
+    <button onclick="nextReason()">
+      Another Reason ❤️
+    </button>
   </div>
 </section>
+
+<!-- PERSONALISED LOVE LETTER -->
 
 <section>
   <div class="eyebrow">A letter from my heart</div>
   <h2>Dear Pixie 💌</h2>
-  <button onclick="showLetter()">Open My Love Letter</button>
 
-  <div class="card hidden" id="letter">
-    <p>My dearest Pixie,</p>
-    <p>
-      Happy five months, my love.
-      I don't know how to put every feeling into words,
-      but I want you to know how special you are to me.
-    </p>
-    <p>
-      Thank you for being a part of my life.
-      I hope we keep making memories, laughing together,
-      supporting each other and choosing each other every day.
-    </p>
-    <p>
-      I don't need a perfect story.
-      I just want a beautiful story with you in it.
-    </p>
-    <h3>Forever your person, ❤️</h3>
-    <p><b>Love, yours always.</b></p>
+  <div style="font-size:65px">💌</div>
+
+  <p>
+    There are some feelings that deserve more than
+    just a simple message.
+  </p>
+
+  <button onclick="showLetter()" id="letterButton">
+    Open My Love Letter 💗
+  </button>
+
+  <div class="envelope hidden" id="letter">
+
+    <div class="letter-card">
+
+      <h2 style="text-align:center;color:#b83f78">
+        To My Favourite Person ❤️
+      </h2>
+
+      <p>My dearest Pixie,</p>
+
+      <p>
+        I don't think you realise how much happiness your
+        existence brings into my life.
+        Your smile, your behaviour, your vibes, your beautiful
+        eyes and even the smallest emotions you express
+        make you so special to me.
+      </p>
+
+      <p>
+        One thing I'll always cherish is that we chose each other.
+        Out of all the people in this world, we found our way
+        into each other's lives, and that will always mean
+        something special to me.
+      </p>
+
+      <p>
+        These five months have given me memories, smiles
+        and feelings that I wish I could keep in a little box
+        forever.
+      </p>
+
+      <p>
+        I don't promise that every day will be perfect,
+        but I promise that I'll keep choosing you,
+        understanding you and making efforts for us.
+      </p>
+
+      <p>
+        As we welcome 2027, I hope we create countless
+        more memories, share endless smiles and keep
+        growing together.
+      </p>
+
+      <h3 style="text-align:center;color:#bd497d">
+        I LOVE YOU, MY PIXIE. ♾️
+      </h3>
+
+      <p class="signature">
+        Forever yours,<br>
+        Your person ❤️
+      </p>
+
+    </div>
   </div>
 </section>
 
-<section style="background:linear-gradient(160deg,#f7c2d8,#f8e5ed)">
+<!-- NEW YEAR -->
+
+<section class="newyear" id="newyear">
+
   <div class="eyebrow">A new chapter begins</div>
-  <h1>Happy New Year 2027! ✨</h1>
-  <div style="font-size:60px">🎆💗🥂</div>
+
+  <h2>Our Next Beautiful Chapter</h2>
+
+  <div class="year">2027</div>
+
+  <div style="font-size:48px">💗🎆🌹</div>
+
+  <h2>Happy New Year, Pixie!</h2>
+
   <p>
     A brand-new year, new dreams and new memories.
     My wish is that we continue growing together,
     smiling together and making every little moment count.
   </p>
+
   <div class="card">
-    <h2>My New Year Wish</h2>
+    <h2>My New Year Wish 💗</h2>
+
     <p>
       May this year bring you endless happiness,
       beautiful opportunities, peace and everything
       your heart wishes for.
     </p>
-    <h3>And may I keep being a reason behind your smile. ❤️</h3>
+
+    <h3>
+      And may I keep being a reason behind your smile. ❤️
+    </h3>
   </div>
-</section>
 
-<section>
-  <div class="eyebrow">One last surprise</div>
-  <h2>Hey, Pixie... 🥺</h2>
-  <p>There's something I want you to remember.</p>
-  <button onclick="finalSurprise()">One Last Thing... ❤️</button>
-  <div id="final" class="card hidden">
-    <h1>YOU ARE SPECIAL! 💗</h1>
-    <p>
-      Out of all the beautiful things in this world,
-      I'm grateful that our paths crossed.
-    </p>
-    <h2>Happy 5 Months & Happy New Year, Pixie!</h2>
-    <p>Here's to us, today and all the tomorrows. ♾️</p>
-    <div style="font-size:45px">❤️🌷🧿</div>
-  </div>
-</section>
+  <button onclick="startFireworks()">
+    Celebrate Our 2027! 🎆
+  </button>
 
-<footer>
-  Made with endless love ❤️<br>
-  Exclusively for my Pixie • 01.01.2027
-</footer>
-
-<script>
-const reasons = [
-  "Your smile makes everything better. ❤️",
-  "You make ordinary moments feel special. 🌷",
-  "I love the little things that make you YOU. 💗",
-  "You make my heart feel at home. 🥺",
-  "Because there's nobody quite like you. ✨",
-  "And simply because you're my Pixie. ♾️"
-];
-
-let reasonIndex = 0;
-
-function nextReason() {
-  reasonIndex = (reasonIndex + 1) % reasons.length;
-  document.getElementById("reason").textContent =
-    reasons[reasonIndex];
-}
-
-function showLetter() {
-  document.getElementById("letter").classList.remove("hidden");
-}
-
-function finalSurprise() {
-  document.getElementById("final").classList.remove("hidden");
-  document.getElementById("final").scrollIntoView({behavior:"smooth"});
-  for(let i=0;i<30;i++) setTimeout(createHeart,i*100);
-}
-
-// Floating hearts
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.textContent = ["💗","💕","❤️","💖","🌸"][Math.floor(Math.random()*5)];
-  heart.style.left = Math.random()*100 + "vw";
-  heart.style.fontSize = (15+Math.random()*25)+"px";
-  document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),7000);
-}
-setInterval(createHeart,900);
-
-// Original gentle melody using browser audio
-let audioContext = null;
-let melodyTimer = null;
-let noteIndex = 0;
-let playing = false;
-
-const notes = [261.63,329.63,392.00,329.63,293.66,349.23,392.00,523.25];
-
-function playNote() {
-  if(!audioContext || !playing) return;
-  const osc = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  osc.type = "sine";
-  osc.frequency.value = notes[noteIndex % notes.length];
-  gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.07,audioContext.currentTime+0.1);
-  gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+1.1);
-  osc.connect(gain);
-  gain.connect(audioContext.destination);
-  osc.start();
-  osc.stop(audioContext.currentTime+1.2);
-  noteIndex++;
-}
-
-async function toggleMusic() {
-  const button = document.getElementById("musicButton");
-
-  if(!playing) {
-    try {
-      audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
-      await audioContext.resume();
-      playing = true;
-      playNote();
-      melodyTimer = setInterval(playNote,650);
-      button.textContent = "⏸ Pause Our Melody";
-    } catch(e) {
-      button.textContent = "Music unavailable in this browser";
-    }
-  } else {
-    playing = false;
-    clearInterval(melodyTimer);
-    if(audioContext) await audioContext.suspend();
-    button.textContent = "🎵 Play Our Little Melody";
-  }
-}
-</script>
-
-</body>
-</html>
+  <p class="firework-note">
+    Tap to fi
